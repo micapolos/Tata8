@@ -48,6 +48,16 @@ public final class Game {
   public static double dusk = 0;
   public static double targetDusk = 0;
   public static Font font = Font.mica;
+  public static Drawing drawing = new Drawing() {
+    @Override
+    public void init() {}
+
+    @Override
+    public void update() {}
+
+    @Override
+    public void draw(Canvas canvas) {}
+  };
 
   @Deprecated(forRemoval = true)
   public static final Canvas backgroundCanvas = background.canvas;
@@ -109,6 +119,8 @@ public final class Game {
 
     frame.setResizable(false);
 
+    drawing.init();
+
     JPanel panel = new JPanel() {
       @Override
       protected void paintComponent(Graphics g) {
@@ -125,6 +137,7 @@ public final class Game {
             compositeCanvas.draw(sprite, -camera.position.x, -camera.position.y);
           }
         }
+        drawing.draw(compositeCanvas);
         if (foreground.isEnabled) {
           foreground.tileMap.drawOn(compositeCanvas, -camera.position.x, -camera.position.y);
           compositeCanvas.graphics.drawImage(foreground.canvas.image, null, null);
@@ -236,6 +249,7 @@ public final class Game {
         targetDusk = 1 - targetDusk;
       }
       onStep.accept(multiplier * FRAME_SECONDS);
+      drawing.update();
       panel.repaint();
       for (Key key : keys.array) {
         key.update();

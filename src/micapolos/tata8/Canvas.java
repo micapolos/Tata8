@@ -212,6 +212,20 @@ public final class Canvas {
     }
   }
 
+  public void drawCircle(int x, int y, int radius) {
+    graphics.setColor(color.awtColor);
+    updateClip();
+    updateComposite();
+    graphics.drawOval(x, y, radius, radius);
+  }
+
+  public void fillCircle(int x, int y, int radius) {
+    graphics.setColor(color.awtColor);
+    updateClip();
+    updateComposite();
+    graphics.fillOval(x, y, radius, radius);
+  }
+
   @Override
   public String toString() {
     return "canvas";
